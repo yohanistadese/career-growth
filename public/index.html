@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Job search | Career Growth</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#daily"><span aria-hidden="true">↗</span>Career Growth</a>
+      <nav aria-label="Main">
+        <a href="#daily">Dashboard</a><a href="#timeline">Timeline</a>
+        <a href="#jobs">Jobs</a><a href="#settings">Settings</a>
+      </nav>
+      <form action="/logout" method="post"><button>Sign out</button></form>
+    </div>
+  </header>
+  <main>
+    <div class="row heading">
+      <h1>Daily activity</h1>
+      <button id="add" class="primary" disabled>＋ Add update</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <div id="daily" hidden>
+      <div id="hero"></div>
+      <section class="panel dates">
+        <div class="row">
+          <strong id="day-title"></strong>
+          <div class="row controls">
+            <button id="today">Today</button>
+            <button id="prev" aria-label="Previous day">‹</button>
+            <input id="date" type="date" aria-label="Select day" min="1000-01-01" max="9998-12-31">
+            <button id="next" aria-label="Next day">›</button>
+          </div>
+        </div>
+        <div id="week"></div>
+      </section>
+      <section class="panel metrics">
+        <div class="row"><h2 id="stats-title">Job search</h2>
+          <button type="button" class="picker" id="period" aria-label="Statistics period"></button>
+        </div>
+        <div id="prep" hidden></div>
+        <div id="stats"></div>
+        <small id="summary"></small>
+      </section>
+      <div class="columns">
+        <div>
+          <section class="panel">
+            <div class="row"><h2>Daily priorities</h2><strong id="total"></strong></div>
+            <progress id="completion" aria-label="Daily completion"></progress>
+            <div id="tasks"></div>
+            <a href="#settings">Manage tasks</a>
+          </section>
+          <section class="panel">
+            <div class="row"><h2>Daily notes</h2><button id="note">Edit</button></div>
+            <p id="notes"></p>
+          </section>
+        </div>
+        <div>
+          <section class="panel" id="agenda" hidden></section>
+          <section class="panel"><div class="row"><h2>Activity log</h2><button id="daily-job">＋ New job</button></div>
+            <div id="day-feed"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section id="timeline" hidden>
+      <div class="row filters">
+        <input id="search" type="search" aria-label="Search updates" placeholder="Search activities, jobs or dates">
+        <button type="button" class="picker" id="filter" aria-label="Filter updates"></button>
+      </div>
+      <div id="feed"></div>
+    </section>
+    <div id="jobs-page" hidden>
+      <div class="columns">
+        <section class="panel">
+          <div class="row"><h2>Applications</h2><button id="new-job">＋ New job</button></div>
+          <div class="row filters">
+            <input id="job-search" type="search" aria-label="Search jobs" placeholder="Search jobs">
+            <button type="button" class="picker" id="status" aria-label="Filter job status"></button>
+          </div>
+          <div id="applications"></div>
+        </section>
+        <section class="panel" id="schedule"></section>
+      </div>
+    </div>
+    <section id="settings" hidden></section>
+    <footer hidden>
+      <small id="storage"></small>
+      <button id="export">Export backup</button>
+      <button id="import">Restore backup</button>
+      <input hidden type="file" id="file" accept=".json,application/json">
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <form>
+      <h2 id="title">Add update</h2>
+      <label>What happened?
+        <textarea name="message" required maxlength="2000" autofocus placeholder="Got a reply from the recruiter. Send my portfolio tomorrow."></textarea>
+      </label>
+      <label>Company or role (optional)
+        <input name="job" autocomplete="off" maxlength="403" placeholder="Company · Role">
+      </label>
+      <label>Update type<button type="button" class="picker" id="kind-picker" aria-label="Update type"></button><input type="hidden" name="kind"></label>
+      <div class="row">
+        <label>Date<input name="date" type="date" required max="9999-12-31"></label>
+        <label>Time (Addis Ababa)<input name="time" type="time" required></label>
+      </div>
+      <div role="alert"></div>
+      <div class="row actions">
+        <button type="button" id="delete">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save update</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form>
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <div role="alert"></div>
+      <div class="row actions">
+        <button type="button" id="remove">Delete job</button>
+        <button type="button" id="dismiss">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

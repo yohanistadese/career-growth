@@ -1,0 +1,13 @@
+{
+  "name": "career-growth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.9 <25"},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "local": "node --env-file-if-exists=.env server.mjs --local",
+    "test": "node --test"
+  },
+  "dependencies": {"mongodb": "^6.21.0"}
+}
