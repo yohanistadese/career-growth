@@ -9,5 +9,5 @@
     "local": "node --env-file-if-exists=.env server.mjs --local",
     "test": "node --test"
   },
-  "dependencies": {"mongodb": "^6.21.0"}
+  "dependencies": {"mongodb": "^7.9.0"}
 }
